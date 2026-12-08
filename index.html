@@ -144,7 +144,7 @@ header.scrolled .nav{height:76px}
 /* section heads */
 .head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;margin-bottom:56px}
 .head h2{font-size:clamp(38px,4.8vw,64px);margin-top:18px;font-weight:700}
-.head .icons{display:flex}
+.head .icons{display:flex;padding-left:10px}
 .head .icons .ico{margin-left:-10px;border:3px solid #fff;box-sizing:content-box;cursor:pointer}
 .head .icons .ico:hover{transform:translateY(-8px) rotate(-6deg);z-index:2}
 
@@ -354,8 +354,10 @@ footer::before{content:"";position:absolute;width:700px;height:700px;border-radi
 @media(max-width:1024px){
   .bento{grid-template-columns:repeat(2,1fr)}
   .t1{grid-column:span 2}.t2{grid-column:span 1;grid-row:span 2}.t3,.t4{grid-column:span 1}
-  .who-boxes{grid-template-columns:1fr 1fr}.wbox:last-child{grid-column:span 2}
-  .cta{grid-template-columns:1fr}.cta .txt{padding:56px 48px 20px}.cta .art{height:340px}
+  .who-boxes{grid-template-columns:1fr 1fr}.wbox:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}
+  .wbox:last-child .pic{aspect-ratio:auto;min-height:100%}.wbox:last-child .pic::after{display:none}
+  .wbox:last-child .body{margin-top:0;padding:34px;align-self:center}.wbox:last-child .body::after{left:34px}
+  .cta{grid-template-columns:1fr}.cta .txt{padding:56px 48px 20px}.cta .art{height:340px;margin-top:20px}.cta .art img{height:100%;width:auto;max-width:none}
   .f-top{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:880px){
@@ -369,6 +371,8 @@ footer::before{content:"";position:absolute;width:700px;height:700px;border-radi
   .hero .wrap{grid-template-columns:1fr;gap:60px}
   .stage{margin:0 auto;max-width:440px}
   .head{grid-template-columns:1fr}
+  .fc.f2{display:none}
+  .fc.f3{left:auto;right:-6%}
   .cursor-glow{display:none}
 }
 @media(max-width:680px){
@@ -380,7 +384,10 @@ footer::before{content:"";position:absolute;width:700px;height:700px;border-radi
   .tile{padding:26px;border-radius:24px}
   .fc{padding:9px 12px 9px 9px;gap:9px}.fc .ico.sm{width:34px;height:34px}.fc b{font-size:13px}
   .fc.f1{left:-2%;top:5%}.fc.f2{right:-2%;width:170px}.fc.f3{left:-2%}
-  .who-boxes{grid-template-columns:1fr}.wbox:last-child{grid-column:auto}
+  .who-boxes{grid-template-columns:1fr}.wbox:last-child{grid-column:auto;display:flex}
+  .wbox:last-child .pic{aspect-ratio:16/10;min-height:0}.wbox:last-child .pic::after{display:block}
+  .wbox:last-child .body{margin-top:-30px;padding:0 24px 28px}
+  .pic{aspect-ratio:16/10}
   .wbox .body{padding:0 24px 28px}
   .cta{border-radius:28px}.cta .txt{padding:40px 24px 10px}
   .inline{flex-direction:column;border-radius:22px}.inline input{padding:14px 16px}.inline .btn{justify-content:center}
@@ -390,6 +397,38 @@ footer::before{content:"";position:absolute;width:700px;height:700px;border-radi
   .f-bot{flex-direction:column;align-items:flex-start}
   .logo img{height:66px}.nav{height:80px}header.scrolled .logo img{height:56px}
   .dst div{font-size:12px}
+}
+@media(max-width:680px){
+  .hero{padding:130px 0 70px}
+  .hero h1{font-size:clamp(36px,10vw,46px)}
+  .hero .lead{font-size:16px}
+  .ctas .btn{flex:1;justify-content:center;padding:15px 18px}
+  .trust{flex-direction:column;gap:12px}
+  .stage{max-width:340px;aspect-ratio:4/5}
+  .fc.f2{display:none}
+  .fc.f1{top:5%;left:-3%}.fc.f3{bottom:5%;left:auto;right:-3%}
+  .fc small{display:none}
+  .head{margin-bottom:36px}
+  .head h2,.who h2{font-size:clamp(32px,9vw,40px)}
+  .who h2{margin-bottom:36px}
+  .t1-copy h3{font-size:24px}
+  .tile h3{font-size:21px}
+  .vault{gap:10px}.rec{padding:14px}.rec b{font-size:14px}.rec .ico{width:44px;height:44px;border-radius:14px;margin-bottom:12px}.rec .ico svg{width:22px;height:22px}
+  .rec .tick{top:12px;right:12px}
+  .note{padding:12px;gap:12px}
+  .dst{gap:8px}.dst div{padding:14px 4px 10px}
+  .cta h2{font-size:clamp(30px,8.5vw,38px)}
+  .cta p{font-size:16px}
+  .cta .art{height:280px}.cta .art .disc{width:300px;bottom:-90px}
+  footer{padding-top:64px}
+  .f-brand .chip img{height:86px}
+  .f-mid{padding:40px 0;gap:30px 20px}
+}
+@media(max-width:380px){
+  .menu a{font-size:14px}
+  .wrap{width:90vw}
+  .dst div{font-size:11px}
+  .fc b{font-size:12px}
 }
 </style>
 </head>
