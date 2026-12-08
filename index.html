@@ -3,325 +3,551 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MARSHA Health - Your Health, Your Records, Your Control</title>
+<title>MARSHA Health | Your Health, Your Records, Your Control</title>
 <meta name="description" content="MARSHA puts you in control, allowing you to securely store, access, and share your medical records, no matter where you receive care.">
 <link rel="icon" href="assets/marsha-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --teal:#00B3B3; --teal-d:#008A8A; --teal-l:#E6FFFF; --blue:#3B82F6;
-  --ink:#0B1F2A; --ink-2:#14303D; --text:#3A4B55; --muted:#6B7C86;
-  --paper:#F6FAFA; --line:#DCEBEB; --white:#fff;
-  --grad:linear-gradient(120deg,var(--teal) 0%,var(--blue) 100%);
-  --r:22px;
+  --teal:#00B3B3;--teal-d:#008A8A;--teal-l:#E6FFFF;--mint:#5EE0E0;--blue:#3B82F6;
+  --ink:#0B1F2A;--ink-2:#12303D;--text:#41525C;--muted:#6B7C86;
+  --paper:#F5FAFA;--line:#DCEBEB;
+  --grad:linear-gradient(120deg,#00B3B3 0%,#3B82F6 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;color:var(--ink);line-height:1.15;letter-spacing:-.02em}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;color:var(--ink);line-height:1.12;letter-spacing:-.025em}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-.wrap{width:min(1200px,92vw);margin:0 auto}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px;transition:.25s;border:2px solid transparent;cursor:pointer;font-family:inherit}
-.btn-primary{background:var(--ink);color:#fff}
-.btn-primary:hover{background:var(--teal-d);transform:translateY(-2px)}
-.btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
-.btn-ghost:hover{border-color:var(--teal);color:var(--teal-d)}
-.btn svg{width:18px;height:18px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d)}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--grad);border-radius:2px}
+.wrap{width:min(1220px,92vw);margin:0 auto}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.grad-text{background:linear-gradient(110deg,#00B3B3 0%,#3B82F6 40%,#00B3B3 60%,#3B82F6 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-250% 0}}
 
-/* Header */
-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
-header.scrolled{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:88px;transition:.3s}
-header.scrolled .nav{height:72px}
-.logo img{height:58px;width:auto;transition:.3s}
-header.scrolled .logo img{height:48px}
-.menu{display:flex;gap:6px;background:rgba(255,255,255,.7);border:1px solid var(--line);padding:6px;border-radius:999px}
-.menu a{font-size:15px;font-weight:500;padding:9px 18px;border-radius:999px;color:var(--ink);transition:.2s}
-.menu a:hover{background:var(--teal-l);color:var(--teal-d)}
-.nav .btn{padding:12px 22px;font-size:15px}
-.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
-.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
+/* progress bar + cursor glow */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);z-index:100}
+.cursor-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(0,179,179,.13),transparent 65%);transform:translate(-50%,-50%);left:-500px;top:-500px;transition:opacity .4s}
 
-/* Hero */
-.hero{position:relative;padding:150px 0 90px;background:
-  radial-gradient(900px 500px at 85% 20%,rgba(0,179,179,.14),transparent 60%),
-  radial-gradient(700px 500px at 10% 90%,rgba(59,130,246,.10),transparent 60%),var(--paper);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(40px,5.4vw,68px);margin:20px 0 18px}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .sub{font-family:Sora,sans-serif;font-size:clamp(19px,1.8vw,23px);color:var(--ink-2);font-weight:500;margin-bottom:16px}
-.hero p.lead{font-size:18px;max-width:560px;margin-bottom:34px}
-.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero-art{position:relative;aspect-ratio:1/1;max-width:540px;margin-left:auto;width:100%}
-.hero-art .disc{position:absolute;inset:8%;border-radius:50%;background:var(--grad);box-shadow:0 40px 90px -30px rgba(0,138,138,.55)}
-.hero-art .disc::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(255,255,255,.45)}
-.hero-art .orbit{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(0,138,138,.35);animation:spin 60s linear infinite}
-.hero-art .orbit::before{content:"";position:absolute;top:50%;left:-7px;width:14px;height:14px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px rgba(59,130,246,.18)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero-art .marsha{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:80%;z-index:2;filter:drop-shadow(0 30px 40px rgba(11,31,42,.25))}
-.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:11px 16px 11px 11px;font-size:14px;font-weight:600;color:var(--ink);box-shadow:0 18px 40px -16px rgba(11,31,42,.35);animation:float 6s ease-in-out infinite}
-.chip i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--teal-l);color:var(--teal-d)}
-.chip i svg{width:18px;height:18px}
-.chip.c1{top:10%;left:-4%}
-.chip.c2{top:44%;right:-6%;animation-delay:-2s}
-.chip.c3{bottom:9%;left:2%;animation-delay:-4s}
-.chip.c3 i{background:#EAF1FF;color:var(--blue)}
-@keyframes float{50%{transform:translateY(-10px)}}
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px;transition:background .3s,box-shadow .3s,color .3s,filter .3s;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;overflow:hidden;will-change:transform}
+.btn svg{width:18px;height:18px;transition:.3s}
+.btn:hover svg{transform:translateX(4px)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover::after{left:130%}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 14px 30px -14px rgba(11,31,42,.7)}
+.btn-dark:hover{background:var(--teal-d)}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 14px 30px -12px rgba(0,138,138,.7)}
+.btn-grad:hover{filter:brightness(1.08);box-shadow:0 20px 40px -14px rgba(0,138,138,.8)}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--teal);color:var(--teal-d)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);background:#fff;border:1px solid var(--line);padding:7px 14px 7px 8px;border-radius:999px;box-shadow:0 8px 20px -16px rgba(11,31,42,.5)}
+.eyebrow b{width:22px;height:22px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;animation:twinkle 3s ease-in-out infinite}
+.eyebrow b svg{width:13px;height:13px}
+@keyframes twinkle{50%{transform:rotate(20deg) scale(1.12)}}
 
-/* Why */
-.why{padding:120px 0;background:#fff}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:54px}
-.sec-head h2{font-size:clamp(34px,4.2vw,54px);margin-top:14px}
-.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(300px,auto);gap:20px}
-.tile{position:relative;border-radius:var(--r);padding:34px;background:var(--paper);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:.35s}
-.tile:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(11,31,42,.25)}
-.tile h3{font-size:23px;margin-bottom:10px}
-.tile p{font-size:16.5px;max-width:440px}
-.tile .num{font-family:Sora,sans-serif;font-size:13px;font-weight:600;color:var(--teal-d);margin-bottom:14px;letter-spacing:.1em}
-.t1{grid-column:span 4}
-.t2{grid-column:span 2;background:var(--ink);border-color:var(--ink)}
-.t2 h3{color:#fff}.t2 p{color:#B6C8CF}.t2 .num{color:#5EE0E0}
-.t3{grid-column:span 2}
-.t4{grid-column:span 2;background:var(--teal-l);border-color:#C7F2F2}
-.t5{grid-column:span 2;background:linear-gradient(160deg,#0B1F2A,#0E3A46)}
-.t5 h3{color:#fff}.t5 p{color:#B6C8CF}.t5 .num{color:#5EE0E0}
-.viz{margin-top:auto;padding-top:28px}
-/* records list */
-.t1 .wrapgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;height:100%}
-.t1 .wrapgrid>div:first-child{display:flex;flex-direction:column}
-.files{display:flex;flex-direction:column;gap:10px;align-self:center;width:100%}
-.file{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-weight:600;color:var(--ink);font-size:15px;box-shadow:0 10px 24px -18px rgba(11,31,42,.4)}
-.file:nth-child(2){margin-left:22px}.file:nth-child(3){margin-left:44px}.file:nth-child(4){margin-left:22px}
-.file i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none}
-.file i svg{width:19px;height:19px}
-.file .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);display:grid;place-items:center}
-.file .ok svg{width:13px;height:13px}
-/* AI chips */
-.ai-list{display:flex;flex-direction:column;gap:10px}
-.ai-list span{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#E4F4F6;border-radius:12px;padding:11px 14px;font-size:14.5px;font-weight:500}
-.ai-list span::before{content:"";width:8px;height:8px;border-radius:50%;background:#5EE0E0;box-shadow:0 0 0 4px rgba(94,224,224,.18)}
-/* share */
-.share{display:flex;align-items:center;justify-content:space-between;position:relative}
-.share::before{content:"";position:absolute;left:30px;right:30px;top:50%;border-top:2px dashed #B9DCDC}
-.share div{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink)}
-.share i{width:58px;height:58px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--teal-d)}
-.share i svg{width:24px;height:24px}
-.share .me i{background:var(--grad);color:#fff;border:0;width:64px;height:64px}
-/* lock */
-.lock{display:flex;align-items:center;gap:16px}
-.lock .shield{width:74px;height:74px;border-radius:20px;background:#fff;display:grid;place-items:center;color:var(--teal-d);box-shadow:0 14px 30px -18px rgba(0,138,138,.6)}
-.lock .shield svg{width:36px;height:36px}
-.lock .badge{font-family:Sora,sans-serif;font-weight:700;color:var(--ink);font-size:15px;line-height:1.3}
-.lock .badge small{display:block;font-family:Inter;font-weight:500;color:var(--teal-d);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-/* chat */
-.chat{display:flex;flex-direction:column;gap:8px}
-.chat span{max-width:85%;font-size:14px;padding:10px 14px;border-radius:16px;line-height:1.35}
-.chat .in{background:rgba(255,255,255,.1);color:#E4F4F6;border-bottom-left-radius:4px}
-.chat .out{align-self:flex-end;background:#25D366;color:#06301A;font-weight:600;border-bottom-right-radius:4px}
+/* premium icon tiles */
+.ico{position:relative;width:54px;height:54px;border-radius:17px;display:grid;place-items:center;overflow:hidden;flex:none;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 22px -10px var(--sh,rgba(0,138,138,.6));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.ico::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0))}
+.ico::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .8s;z-index:2}
+*:hover>.ico::before,.ico:hover::before{left:140%}
+.ico svg{position:relative;z-index:1;width:28px;height:28px}
+.ico.sm{width:42px;height:42px;border-radius:13px}.ico.sm svg{width:21px;height:21px}
+.g1{background:linear-gradient(145deg,#24DAD4,#008A8A);--sh:rgba(0,138,138,.7)}
+.g2{background:linear-gradient(145deg,#74ABFF,#2563EB);--sh:rgba(37,99,235,.6)}
+.g3{background:linear-gradient(145deg,#33596B,#0B1F2A);--sh:rgba(11,31,42,.6)}
+.g4{background:linear-gradient(145deg,#2AD0DB,#3B82F6);--sh:rgba(59,130,246,.6)}
+.g5{background:linear-gradient(145deg,#FFA884,#EE5F5B);--sh:rgba(238,95,91,.55)}
+.g6{background:linear-gradient(145deg,#A99BFF,#6D5BF0);--sh:rgba(109,91,240,.55)}
+.tick{width:24px;height:24px;border-radius:50%;background:#DDF8EE;color:#0E9F6E;display:grid;place-items:center;flex:none}
+.tick svg{width:13px;height:13px;stroke-width:3;stroke-dasharray:24;stroke-dashoffset:24}
+.in .tick svg,.tick.on svg{animation:draw .6s .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sk{display:block;height:7px;border-radius:6px;background:linear-gradient(90deg,#E2EDED 0%,#F5FAFA 50%,#E2EDED 100%);background-size:200% 100%;animation:shim 2.6s linear infinite;margin-top:8px;width:86%}
+.sk.s2{width:56%}
+@keyframes shim{to{background-position:-200% 0}}
+.tg{width:42px;height:24px;border-radius:999px;background:#CBD8DC;position:relative;flex:none;cursor:pointer;transition:background .3s}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tg.on{background:var(--teal)}.tg.on::after{transform:translateX(18px)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:28px;margin-top:8px}
+.bars i{flex:1;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#3B82F6,#00B3B3);animation:grow 2.4s ease-in-out infinite alternate;transform-origin:bottom}
+.bars i:nth-child(2n){animation-delay:-1s}.bars i:nth-child(3n){animation-delay:-1.8s}
+@keyframes grow{from{transform:scaleY(.45)}}
 
-/* Who */
-.who{padding:120px 0;background:var(--ink);color:#B6C8CF;position:relative;overflow:hidden}
-.who::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;right:-250px;top:-250px;background:radial-gradient(circle,rgba(0,179,179,.22),transparent 65%)}
-.who .wrap{position:relative}
-.who h2{color:#fff;font-size:clamp(34px,4.2vw,54px);margin:14px 0 56px;max-width:640px}
-.who .eyebrow{color:#5EE0E0}
-.who-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:stretch}
-.tabs{display:flex;flex-direction:column;gap:12px}
-.tab{all:unset;cursor:pointer;display:grid;grid-template-columns:56px 1fr 24px;align-items:center;gap:18px;padding:24px 26px;border-radius:18px;border:1px solid rgba(255,255,255,.1);transition:.3s}
-.tab .n{font-family:Sora,sans-serif;font-size:15px;font-weight:600;color:#5EE0E0;width:56px;height:56px;border-radius:50%;border:1px solid rgba(94,224,224,.35);display:grid;place-items:center}
-.tab .t{font-family:Sora,sans-serif;font-size:21px;font-weight:600;color:#fff}
-.tab svg{width:22px;height:22px;color:#5EE0E0;opacity:0;transform:translateX(-8px);transition:.3s}
-.tab:hover{background:rgba(255,255,255,.04)}
-.tab.active{background:#fff;border-color:#fff}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;padding:14px 0;transition:.35s}
+header.scrolled{background:rgba(255,255,255,.86);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line);padding:6px 0}
+header.hide{transform:translateY(-110%)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo img{height:60px;width:auto;transition:.35s}
+header.scrolled .logo img{height:50px}
+.menu{position:relative;display:flex;gap:4px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid var(--line);padding:6px;border-radius:999px;box-shadow:0 10px 30px -20px rgba(11,31,42,.4)}
+.menu a{position:relative;z-index:1;font-size:15px;font-weight:500;padding:9px 18px;border-radius:999px;color:var(--ink);transition:color .25s}
+.menu a.on{color:#fff}
+.menu .pill{position:absolute;top:6px;height:calc(100% - 12px);border-radius:999px;background:var(--ink);transition:all .45s cubic-bezier(.3,1.3,.5,1);opacity:0}
+.nav .btn{padding:13px 22px;font-size:15px}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;width:48px;height:48px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;transition:.3s}
+
+/* hero */
+.hero{position:relative;padding:150px 0 110px;background:var(--paper);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,31,42,.13) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 70%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+.orb.o1{width:520px;height:520px;background:rgba(0,179,179,.24);right:-120px;top:-120px}
+.orb.o2{width:420px;height:420px;background:rgba(59,130,246,.16);left:-160px;bottom:-160px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(-80px,60px) scale(1.15)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:70px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,76px);margin:24px 0 20px;font-weight:700}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.hero h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.loaded .hero h1 .w>span{transform:none}
+.hero .sub{font-family:Sora,sans-serif;font-size:clamp(18px,1.7vw,22px);color:var(--ink-2);font-weight:500;margin-bottom:16px;padding-left:16px;border-left:3px solid var(--teal)}
+.hero .lead{font-size:17.5px;max-width:560px;margin-bottom:34px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.trust span{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink);transition:transform .3s}
+.trust span:hover{transform:translateY(-3px)}
+.trust span i{width:30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--teal-d);transition:.3s}
+.trust span:hover i{background:var(--grad);color:#fff;border-color:transparent}
+.trust span i svg{width:16px;height:16px}
+
+.stage{position:relative;max-width:500px;width:100%;margin-left:auto;aspect-ratio:5/6;transform-style:preserve-3d;transition:transform .2s ease-out}
+.stage-in{position:absolute;inset:0;border-radius:40px;overflow:hidden;background:radial-gradient(circle at 50% 62%,rgba(0,179,179,.6),transparent 52%),linear-gradient(165deg,#103B4A 0%,#0B1F2A 70%);box-shadow:0 50px 90px -40px rgba(11,31,42,.65)}
+.stage-in::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 45%,#000,transparent 75%);animation:gridmove 12s linear infinite}
+@keyframes gridmove{to{background-position:36px 36px}}
+.stage-in .scanline{position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,transparent,rgba(94,224,224,.18),transparent);animation:scan 5s ease-in-out infinite;z-index:3;pointer-events:none}
+@keyframes scan{0%{top:-120px}100%{top:100%}}
+.ring{position:absolute;left:50%;top:56%;border-radius:50%;border:1.5px dashed rgba(94,224,224,.35);transform:translate(-50%,-50%);animation:spin 70s linear infinite}
+.ring.r1{width:82%;aspect-ratio:1}.ring.r2{width:58%;aspect-ratio:1;border-style:solid;border-color:rgba(255,255,255,.12);animation-direction:reverse;animation-duration:40s}
+.ring.r1::after,.ring.r2::after{content:"";position:absolute;top:12%;left:12%;width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 6px rgba(94,224,224,.2),0 0 20px var(--mint)}
+.ring.r2::after{top:auto;left:auto;bottom:10%;right:10%;width:9px;height:9px;background:#8FB8FF;box-shadow:0 0 16px #8FB8FF}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.stage .marsha{position:absolute;left:50%;bottom:0;width:88%;z-index:2;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35));transform:translateX(-50%);transition:transform .25s ease-out}
+.fc{position:absolute;z-index:5;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid #fff;border-radius:20px;padding:12px 16px 12px 12px;box-shadow:0 24px 50px -20px rgba(11,31,42,.45);transition:transform .25s ease-out}
+.fc>.inner{display:contents}
+.fc b{display:block;font-family:Sora,sans-serif;font-size:14.5px;color:var(--ink);white-space:nowrap}
+.fc small{font-size:12.5px;color:var(--muted)}
+.fc.f1{top:9%;left:-14%}
+.fc.f2{top:40%;right:-12%;flex-direction:column;align-items:flex-start;width:200px}
+.fc.f2 .row{display:flex;align-items:center;gap:10px}
+.fc.f2 .bars{width:100%;height:34px}
+.fc.f3{bottom:8%;left:-10%}
+.bob{animation:float 7s ease-in-out infinite}
+.f2 .bob,.fc.f2{animation-delay:-2.5s}
+@keyframes float{50%{translate:0 -12px}}
+.fc.f1,.fc.f2,.fc.f3{animation:float 7s ease-in-out infinite}
+.fc.f2{animation-delay:-2.4s}.fc.f3{animation-delay:-4.8s}
+
+/* section heads */
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;margin-bottom:56px}
+.head h2{font-size:clamp(38px,4.8vw,64px);margin-top:18px;font-weight:700}
+.head .icons{display:flex}
+.head .icons .ico{margin-left:-10px;border:3px solid #fff;box-sizing:content-box;cursor:pointer}
+.head .icons .ico:hover{transform:translateY(-8px) rotate(-6deg);z-index:2}
+
+/* features */
+.why{position:relative;padding:130px 0;background:#fff}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;perspective:1400px}
+.tile{position:relative;border-radius:28px;padding:36px;background:var(--paper);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease-out,box-shadow .4s;transform-style:preserve-3d;--mx:50%;--my:50%}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(0,179,179,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none;z-index:0}
+.tile:hover::before{opacity:1}
+.tile>*{position:relative;z-index:1}
+.tile:hover{box-shadow:0 40px 70px -40px rgba(11,31,42,.35)}
+.tile h3{font-size:24px;margin-bottom:12px}
+.tile p{font-size:16.5px;max-width:460px}
+.viz{margin-top:auto;padding-top:30px}
+.t1{grid-column:span 4;background:linear-gradient(135deg,#F0FBFB 0%,#EAF2FF 100%)}
+.t2{grid-column:span 2;grid-row:span 2;background:radial-gradient(440px 320px at 100% 0,rgba(0,179,179,.34),transparent 62%),radial-gradient(300px 260px at 0 100%,rgba(59,130,246,.22),transparent 60%),var(--ink);border-color:var(--ink)}
+.t2::before{background:radial-gradient(380px circle at var(--mx) var(--my),rgba(94,224,224,.2),transparent 45%)}
+.t2 h3{color:#fff}.t2 p{color:#B6C8CF}
+.t2 .viz{margin:auto 0;padding-top:34px}
+.t3{grid-column:span 2;background:#fff}
+.t4{grid-column:span 2;background:linear-gradient(160deg,#E6FFFF,#F3FBFF)}
+
+/* records tile */
+.t1 .split{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:center;height:100%}
+.t1-copy .ico{margin-bottom:24px;width:62px;height:62px;border-radius:20px}
+.t1-copy .ico svg{width:32px;height:32px}
+.t1-copy h3{font-size:30px}
+.vault{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 0 28px}
+.vault::before{content:"";position:absolute;inset:-14% -10% -6%;background:radial-gradient(circle,rgba(0,179,179,.22),transparent 62%);pointer-events:none;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.7}}
+.rec{position:relative;background:rgba(255,255,255,.94);border:1px solid #fff;border-radius:22px;padding:18px 18px 16px;box-shadow:0 26px 44px -28px rgba(11,31,42,.5);transition:transform .5s cubic-bezier(.3,1.4,.5,1),box-shadow .4s,opacity .7s;opacity:0;transform:translateY(40px) scale(.94);cursor:default}
+.in .rec{opacity:1;transform:none}
+.in .rec:nth-child(even){transform:translateY(26px)}
+.in .rec:nth-child(1){transition-delay:.1s}.in .rec:nth-child(2){transition-delay:.22s}.in .rec:nth-child(3){transition-delay:.34s}.in .rec:nth-child(4){transition-delay:.46s}
+.in .rec:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 34px 50px -26px rgba(0,138,138,.55);transition-delay:0s}
+.in .rec:nth-child(even):hover{transform:translateY(18px) scale(1.03)}
+.rec:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.rec .ico{margin-bottom:16px}
+.rec b{display:block;font-family:Sora,sans-serif;font-size:15.5px;color:var(--ink);margin-bottom:2px}
+.rec .tick{position:absolute;top:16px;right:16px}
+
+/* AI tile */
+.ai{display:flex;flex-direction:column;gap:12px}
+.ai-head{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.av{position:relative;width:52px;height:52px;border-radius:50%;background:var(--grad);flex:none}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:50%}
+.av::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;border-top-color:var(--mint);border-right-color:var(--mint);animation:spin2 2.4s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.ai-head b{display:block;color:#fff;font-family:Sora,sans-serif;font-size:15.5px}
+.ai-head small{color:#8FB3BD;font-size:13px;display:flex;align-items:center;gap:6px}
+.typing{display:inline-flex;gap:3px}.typing i{width:4px;height:4px;border-radius:50%;background:var(--mint);animation:typing 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{30%{transform:translateY(-4px);opacity:1}0%,60%,100%{opacity:.4}}
+.live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mint);background:rgba(94,224,224,.12);padding:6px 11px;border-radius:999px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,224,224,.6)}100%{box-shadow:0 0 0 10px rgba(94,224,224,0)}}
+.note{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:#fff;box-shadow:0 20px 34px -22px rgba(0,0,0,.7);transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .6s;opacity:0;transform:translateX(40px)}
+.in .note{opacity:1;transform:none}
+.in .note:nth-child(2){transition-delay:.3s}.in .note:nth-child(3){transition-delay:.6s}.in .note:nth-child(4){transition-delay:.9s}
+.in .note:hover{transform:translateX(6px) scale(1.02);transition-delay:0s}
+.note:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.nb{flex:1;min-width:0}
+.nb b{display:block;font-family:Sora,sans-serif;font-size:14.5px;color:var(--ink)}
+.nb .sk{height:6px;margin-top:7px}
+
+/* share tile */
+.flow .src{position:relative;display:flex;align-items:center;gap:12px;width:max-content;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:9px 14px 9px 9px}
+.flow .src::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--teal);opacity:0;animation:srcpulse 2.4s ease-out infinite}
+@keyframes srcpulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+.flow .src img{height:36px;width:auto}
+.flow svg.lines{display:block;width:100%;height:46px;overflow:visible}
+.flow svg.lines path{fill:none;stroke:var(--teal);stroke-width:2;stroke-dasharray:5 6;animation:dash 1s linear infinite;opacity:.75}
+.flow svg.lines circle{fill:var(--blue)}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.dst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dst div{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 6px 12px;text-align:center;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 16px 30px -24px rgba(11,31,42,.5);transition:transform .4s cubic-bezier(.3,1.5,.5,1),border-color .3s;cursor:default}
+.dst div:hover{transform:translateY(-6px);border-color:var(--teal)}
+.dst div:hover .ico{transform:scale(1.1) rotate(-6deg)}
+.dst .ico{margin:0 auto 10px}
+.dst .tick{position:absolute;top:-8px;right:-6px;width:22px;height:22px;border:2px solid #fff;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.in .dst .tick{transform:scale(1)}
+.in .dst div:nth-child(1) .tick{transition-delay:.6s}.in .dst div:nth-child(2) .tick{transition-delay:.9s}.in .dst div:nth-child(3) .tick{transition-delay:1.2s}
+
+/* safe tile */
+.shield-viz{position:relative;height:190px;display:grid;place-items:center;cursor:pointer}
+.shield-viz .pr{position:absolute;border-radius:50%;border:1.5px solid rgba(0,138,138,.3);animation:ripple 3.6s ease-out infinite}
+.shield-viz .pr:nth-child(2){animation-delay:1.2s}.shield-viz .pr:nth-child(3){animation-delay:2.4s}
+@keyframes ripple{from{width:80px;height:80px;opacity:1}to{width:270px;height:270px;opacity:0}}
+.shield-viz .ico{width:84px;height:84px;border-radius:26px;z-index:2}
+.shield-viz .ico svg{width:42px;height:42px}
+.shield-viz:hover .ico{transform:scale(1.1)}
+.shield-viz .orbit{position:absolute;width:150px;height:150px;border-radius:50%;animation:spin2 8s linear infinite}
+.shield-viz .orbit span{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.shield-viz .key{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 7px;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 14px 30px -20px rgba(11,31,42,.5);bottom:4px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.shield-viz .key .tick{width:22px;height:22px}
+
+/* who */
+.who{padding:0 2vw}
+.who-card{position:relative;border-radius:44px;background:var(--ink);padding:120px 0;overflow:hidden}
+.who-card::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;right:-260px;top:-300px;background:radial-gradient(circle,rgba(0,179,179,.3),transparent 62%);animation:drift 14s ease-in-out infinite alternate}
+.who-card::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 60%);mask-image:linear-gradient(180deg,#000,transparent 60%)}
+.who .wrap{position:relative;z-index:2}
+.who .eyebrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:var(--mint)}
+.who h2{color:#fff;font-size:clamp(38px,4.8vw,64px);margin:18px 0 60px;max-width:720px;font-weight:700}
+.who-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.tabs{display:flex;flex-direction:column;gap:14px}
+.tab{all:unset;position:relative;overflow:hidden;cursor:pointer;display:grid;grid-template-columns:auto 1fr 24px;align-items:center;gap:20px;padding:22px 24px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);transition:.35s}
+.tab .n{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:var(--mint);background:rgba(94,224,224,.08);border:1px solid rgba(94,224,224,.25);transition:.35s}
+.tab .n svg{width:26px;height:26px}
+.tab .t{font-family:Sora,sans-serif;font-size:21px;font-weight:600;color:#fff;display:block}
+.tab .d{display:block;font-size:14.5px;color:#8FB3BD;max-height:0;overflow:hidden;transition:.4s;margin-top:0}
+.tab .arr{width:22px;height:22px;color:var(--teal-d);opacity:0;transform:translateX(-8px);transition:.3s}
+.tab .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:0 50%}
+.tab:hover{background:rgba(255,255,255,.06);transform:translateX(6px)}
+.tab.active{background:#fff;border-color:#fff;transform:none}
 .tab.active .t{color:var(--ink)}
-.tab.active .n{background:var(--grad);color:#fff;border:0}
-.tab.active svg{opacity:1;transform:none;color:var(--teal-d)}
-.panel{display:none;border-radius:26px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(255,255,255,.08);animation:fade .5s ease}
-.panel.active{display:flex;flex-direction:column}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}}
-.panel .pic{position:relative;aspect-ratio:4/3;background:linear-gradient(140deg,#0E3A46,#00B3B3 130%);display:grid;place-items:center}
-.panel .pic>svg{width:90px;height:90px;color:rgba(255,255,255,.35)}
-.panel .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.panel .body{padding:30px 34px 34px}
-.panel h3{color:#fff;font-size:26px;margin-bottom:10px}
-.panel p{font-size:17.5px;color:#C7D7DD}
+.tab.active .d{max-height:80px;margin-top:4px;color:var(--muted)}
+.tab.active .n{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 12px 24px -10px rgba(0,138,138,.7)}
+.tab.active .arr{opacity:1;transform:none}
+.tab.active .bar{animation:fill 6s linear forwards}
+.tabs.paused .tab.active .bar{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.panels{position:relative;perspective:1200px}
+.panel{display:none;border-radius:32px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.panel.active{display:block;animation:flipin .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes flipin{from{opacity:0;transform:rotateY(-12deg) translateX(30px) scale(.96)}}
+.pic{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 70% 30%,rgba(94,224,224,.45),transparent 55%),linear-gradient(145deg,#0E3A46,#008A8A 120%);display:grid;place-items:center;overflow:hidden}
+.pic::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:40px 40px;animation:gridmove 10s linear infinite}
+.pic .glass{position:relative;width:130px;height:130px;border-radius:38px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);display:grid;place-items:center;color:#fff;animation:float 6s ease-in-out infinite}
+.pic .glass svg{width:60px;height:60px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:transform 6s ease}
+.panel.active .pic img{transform:scale(1.08)}
+.panel .body{display:flex;gap:18px;align-items:flex-start;padding:28px 32px 32px}
+.panel h3{color:#fff;font-size:25px;margin-bottom:8px}
+.panel p{font-size:17px;color:#C7D7DD}
 
-/* Signup */
-.signup{padding:120px 0;background:var(--paper)}
-.cta{position:relative;border-radius:32px;background:var(--grad);padding:70px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;overflow:hidden;color:#EFFFFF}
-.cta::before,.cta::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
-.cta::before{width:520px;height:520px;right:-140px;top:-180px}
-.cta::after{width:340px;height:340px;right:-50px;top:-90px}
-.cta h2{color:#fff;font-size:clamp(32px,4vw,50px);margin:12px 0 16px}
-.cta .eyebrow{color:#fff}.cta .eyebrow::before{background:#fff}
-.cta p{font-size:18px;max-width:560px}
-.form{position:relative;z-index:2;background:#fff;border-radius:22px;padding:28px;box-shadow:0 30px 60px -30px rgba(11,31,42,.5)}
-.form label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px}
-.form input{width:100%;font:inherit;font-size:16px;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);outline:none;margin-bottom:14px;color:var(--ink)}
-.form input:focus{border-color:var(--teal)}
-.form .btn{width:100%;justify-content:center}
-.form small{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--muted)}
-.form small svg{width:16px;height:16px;color:var(--teal-d);flex:none}
+/* signup */
+.signup{padding:130px 0}
+.cta{position:relative;border-radius:40px;background:linear-gradient(120deg,#00B3B3,#3B82F6,#00A3C4,#00B3B3);background-size:300% 300%;animation:gradmove 12s ease infinite;display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch;overflow:hidden;color:#EFFFFF;min-height:470px}
+@keyframes gradmove{50%{background-position:100% 50%}}
+.cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 60%);mask-image:linear-gradient(90deg,#000,transparent 60%)}
+.cta .txt{position:relative;z-index:2;padding:70px 0 70px 70px;align-self:center}
+.cta .eyebrow{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:none}
+.cta .eyebrow b{background:#fff;color:var(--teal-d)}
+.cta h2{color:#fff;font-size:clamp(36px,4.4vw,58px);margin:18px 0 16px;font-weight:700}
+.cta p{font-size:18px;max-width:540px;margin-bottom:30px}
+.inline{display:flex;gap:6px;background:#fff;border-radius:999px;padding:6px;max-width:520px;box-shadow:0 24px 50px -24px rgba(11,31,42,.6);transition:box-shadow .3s}
+.inline:focus-within{box-shadow:0 0 0 4px rgba(255,255,255,.35),0 24px 50px -24px rgba(11,31,42,.6)}
+.inline input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;padding:0 18px;color:var(--ink);background:transparent}
+.inline.done{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.privacy{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:rgba(255,255,255,.92)}
+.privacy svg{width:16px;height:16px}
+.cta .art{position:relative}
+.cta .art .disc{position:absolute;width:420px;aspect-ratio:1;border-radius:50%;left:50%;bottom:-120px;transform:translateX(-50%);background:rgba(255,255,255,.14);box-shadow:0 0 0 40px rgba(255,255,255,.07),0 0 0 80px rgba(255,255,255,.04);animation:breathe2 6s ease-in-out infinite}
+@keyframes breathe2{50%{box-shadow:0 0 0 55px rgba(255,255,255,.07),0 0 0 110px rgba(255,255,255,.03)}}
+.cta .art img{position:absolute;bottom:0;left:50%;transform:translateX(-50%) translateY(30px);width:min(380px,100%);filter:drop-shadow(0 20px 40px rgba(11,31,42,.35));opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1) .2s,opacity 1s .2s}
+.cta.in .art img{transform:translateX(-50%);opacity:1}
+.confetti{position:absolute;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:9;animation:fall 1.2s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
 
-/* Footer */
-footer{background:#fff;padding:70px 0 34px;border-top:1px solid var(--line)}
-.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
-.foot .brand img{height:72px;width:auto;margin-bottom:16px}
-.foot .brand p{max-width:300px;font-size:15px}
-.foot h4{font-size:15px;margin-bottom:16px}
-.foot ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-.foot ul a{font-size:15px;color:var(--muted);transition:.2s}
-.foot ul a:hover{color:var(--teal-d)}
-.social{display:flex;gap:10px}
-.social a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:.2s}
-.social a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.social svg{width:17px;height:17px}
-.copy{margin-top:54px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+/* footer */
+footer{position:relative;background:var(--ink);color:#9FB6BE;padding:90px 0 0;overflow:hidden}
+footer::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;left:-300px;top:-300px;background:radial-gradient(circle,rgba(0,179,179,.18),transparent 62%);animation:drift 16s ease-in-out infinite alternate}
+.f-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:30px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
+.f-brand{display:flex;align-items:center;gap:22px}
+.f-brand .chip{background:#fff;border-radius:22px;padding:8px 14px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.f-brand .chip:hover{transform:rotate(-4deg) scale(1.05)}
+.f-brand .chip img{height:62px;width:auto}
+.f-brand h3{color:#fff;font-size:clamp(22px,2.4vw,32px);max-width:420px}
+.f-top .btns{display:flex;gap:12px}
+.f-top .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.f-top .btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--mint);color:var(--mint)}
+.f-mid{position:relative;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:36px;padding:56px 0}
+.f-mid h4{color:#fff;font-size:15px;margin-bottom:18px;letter-spacing:0}
+.f-mid ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.f-mid ul a{font-size:15px;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+.f-mid ul a::before{content:"";width:0;height:2px;background:var(--mint);transition:.25s}
+.f-mid ul a:hover{color:#fff}.f-mid ul a:hover::before{width:10px}
+.f-about p{font-size:15px;max-width:300px;margin-bottom:22px}
+.badges{display:flex;flex-direction:column;gap:10px}
+.badges span{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#E4F4F6;transition:transform .3s}
+.badges span:hover{transform:translateX(5px)}
+.badges .ico.sm{width:34px;height:34px;border-radius:11px}.badges .ico.sm svg{width:18px;height:18px}
+.social{display:flex;gap:10px;margin-bottom:22px}
+.social a{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;transition:.3s}
+.social a:hover{background:var(--grad);border-color:transparent;transform:translateY(-4px) rotate(-6deg)}
+.social svg{width:18px;height:18px}
+.f-news{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px;transition:border-color .3s}
+.f-news:hover{border-color:rgba(94,224,224,.4)}
+.f-news b{display:block;color:#fff;font-family:Sora,sans-serif;font-size:15px;margin-bottom:6px}
+.f-news a{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-weight:600;font-size:14px}
+.f-news a svg{width:16px;height:16px;transition:.3s}.f-news a:hover svg{transform:translateX(4px)}
+.wordmark{position:relative;font-family:Sora,sans-serif;font-weight:800;font-size:clamp(90px,19vw,290px);line-height:.8;letter-spacing:-.04em;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(94,224,224,.28);background:radial-gradient(260px circle at var(--wx,50%) 50%,rgba(94,224,224,.55),rgba(94,224,224,.08) 60%,transparent);-webkit-background-clip:text;background-clip:text;user-select:none;margin-bottom:-2vw;cursor:default}
+.f-bot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0 30px;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+.f-bot .legal{display:flex;gap:20px;flex-wrap:wrap}
+.f-bot .legal a:hover{color:#fff}
+.totop{width:44px;height:44px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;transition:transform .3s}
+.totop:hover{transform:translateY(-5px)}
+.totop svg{width:18px;height:18px}
 
-/* Reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
+.tile.rv.in{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .25s ease-out,box-shadow .4s}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 
-/* Responsive */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.rec,.note{opacity:1!important;transform:none!important}.hero h1 .w>span{transform:none!important}}
+
+/* responsive */
+@media(max-width:1100px){
+  .fc.f1{left:-4%}.fc.f2{right:-4%}.fc.f3{left:-2%}
+  .f-mid{grid-template-columns:1fr 1fr 1fr}
+  .f-about{grid-column:span 3}
+}
 @media(max-width:1024px){
   .bento{grid-template-columns:repeat(2,1fr)}
-  .t1{grid-column:span 2}.t2,.t3,.t4,.t5{grid-column:span 1}
+  .t1{grid-column:span 2}.t2{grid-column:span 1;grid-row:span 2}.t3,.t4{grid-column:span 1}
   .who-grid{grid-template-columns:1fr}
-  .cta{grid-template-columns:1fr;padding:50px}
-  .foot{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}.cta .txt{padding:56px 48px 20px}.cta .art{height:340px}
+  .f-top{flex-direction:column;align-items:flex-start}
 }
-@media(max-width:860px){
+@media(max-width:880px){
   .menu,.nav>.btn{display:none}
   .burger{display:block}
-  header.open .menu{display:flex;flex-direction:column;position:absolute;top:100%;left:4vw;right:4vw;background:#fff;border-radius:20px;padding:12px;box-shadow:0 20px 40px -20px rgba(11,31,42,.3)}
-  header.open .menu a{padding:14px 18px}
-  header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  header.open .burger span:nth-child(2){opacity:0}
-  header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .hero{padding:120px 0 70px}
-  .hero .wrap{grid-template-columns:1fr}
-  .hero-art{margin:20px auto 0;max-width:440px}
+  header.open{background:#fff}
+  header.open .menu{display:flex;flex-direction:column;position:absolute;top:100%;left:4vw;right:4vw;background:#fff;border-radius:22px;padding:12px;box-shadow:0 20px 40px -20px rgba(11,31,42,.3)}
+  header.open .menu a{padding:14px 18px;color:var(--ink)!important}
+  header.open .menu .pill{display:none}
+  .hero{padding:120px 0 80px}
+  .hero .wrap{grid-template-columns:1fr;gap:60px}
+  .stage{margin:0 auto;max-width:440px}
+  .head{grid-template-columns:1fr}
+  .cursor-glow{display:none}
 }
-@media(max-width:640px){
-  .why,.who,.signup{padding:80px 0}
+@media(max-width:680px){
+  .why,.signup{padding:84px 0}
+  .who-card{padding:80px 0;border-radius:30px}
   .bento{grid-template-columns:1fr}
-  .t1,.t2,.t3,.t4,.t5{grid-column:span 1}
-  .t1 .wrapgrid{grid-template-columns:1fr}
-  .sec-head{flex-direction:column;align-items:flex-start}
-  .tile{padding:26px}
-  .chip{font-size:12.5px;padding:8px 12px 8px 8px}.chip i{width:28px;height:28px}
-  .chip.c1{left:0}.chip.c2{right:0}
-  .tab{grid-template-columns:46px 1fr 20px;padding:18px}.tab .n{width:46px;height:46px}.tab .t{font-size:18px}
-  .cta{padding:34px 24px;border-radius:24px}
-  .foot{grid-template-columns:1fr}
-  .logo img{height:46px}
+  .t1,.t2,.t3,.t4{grid-column:span 1;grid-row:auto}
+  .t1 .split{grid-template-columns:1fr}
+  .tile{padding:26px;border-radius:24px}
+  .fc{padding:9px 12px 9px 9px;gap:9px}.fc .ico.sm{width:34px;height:34px}.fc b{font-size:13px}
+  .fc.f1{left:-2%;top:5%}.fc.f2{right:-2%;width:170px}.fc.f3{left:-2%}
+  .tab{padding:16px;gap:14px}.tab .n{width:48px;height:48px;border-radius:15px}.tab .t{font-size:18px}
+  .cta{border-radius:28px}.cta .txt{padding:40px 24px 10px}
+  .inline{flex-direction:column;border-radius:22px}.inline input{padding:14px 16px}.inline .btn{justify-content:center}
+  .f-mid{grid-template-columns:1fr 1fr}.f-about{grid-column:span 2}
+  .f-brand{flex-direction:column;align-items:flex-start}
+  .f-top .btns{flex-direction:column;width:100%}.f-top .btns .btn{justify-content:center}
+  .f-bot{flex-direction:column;align-items:flex-start}
+  .logo img{height:48px}
+  .dst div{font-size:12px}
 }
 </style>
 </head>
 <body>
+<div class="progress"></div>
+<div class="cursor-glow"></div>
 
-<header id="top">
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v5.2L4.9 17.4A2.4 2.4 0 0 0 7 21h10a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3"/><path fill="currentColor" fill-opacity=".32" stroke="none" d="M6.4 14.6h11.2l1.5 2.8A2.2 2.2 0 0 1 17 20.5H7a2.2 2.2 0 0 1-2-3.1z"/><circle cx="10" cy="17.2" r=".9" fill="currentColor" stroke="none"/><circle cx="13.6" cy="16" r=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bottle" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="4" rx="1.2"/><path d="M7 6.5h10v12.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 19z" fill="currentColor" fill-opacity=".24"/><path d="M12 11v5M9.5 13.5h5"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17.5" rx="2.5" fill="currentColor" fill-opacity=".24"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M8 13.5h2l1.4-2.8 2.2 5 1.4-2.2H16"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 7v5"/><path d="M11 10.5c-2.6.2-3.6 3.3-3.6 5.3 0 .9.6 1.4 1.4 1.4 1.3 0 2.2-.9 2.2-2.2z" fill="currentColor" fill-opacity=".32"/><path d="M13 10.5c2.6.2 3.6 3.3 3.6 5.3 0 .9-.6 1.4-1.4 1.4-1.3 0-2.2-.9-2.2-2.2z" fill="currentColor" fill-opacity=".32"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" fill="currentColor" fill-opacity=".24"/><path d="M12 10.5v6M9 13.5h6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="currentColor" fill-opacity=".24"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M9 14.8l2 2 4-4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.9 4.9 4.9 1.9-4.9 1.9L11 16.6l-1.9-4.9-4.9-1.9 4.9-1.9z" fill="currentColor" fill-opacity=".32"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9.5a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15.5 6 9.5z" fill="currentColor" fill-opacity=".24"/><path d="M10.3 20.5a2 2 0 0 0 3.4 0M12 3.5V2.5"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M5 3v5.5a5 5 0 0 0 10 0V3"/><path d="M10 13.5V16a4.5 4.5 0 0 0 9 0v-2"/><circle cx="19" cy="12" r="2.2" fill="currentColor" fill-opacity=".32"/><path d="M4 3h2M14 3h2"/></symbol>
+  <symbol id="i-heartbeat" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-4.8-8.5-10.6A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8.5 2.5c0 5.8-8.5 10.6-8.5 10.6z" fill="currentColor" fill-opacity=".24"/><path d="M6.5 12.5h3l1.3-2.3 2 4.3 1.3-2h3.4"/></symbol>
+  <symbol id="i-care" viewBox="0 0 24 24"><path d="M12 12s-4-2.4-4-5.2A2.2 2.2 0 0 1 12 5.6a2.2 2.2 0 0 1 4 1.2C16 9.6 12 12 12 12z" fill="currentColor" fill-opacity=".32"/><path d="M2.5 15.5H6l3.2-1.5H13a1.5 1.5 0 0 1 0 3h-2.5"/><path d="M13.5 17l5-2.6a1.5 1.5 0 0 1 1.7 2.4L15 20.5H8.5L6 19"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21.5s7.5-3.6 7.5-9.5V5.5L12 2.5 4.5 5.5V12c0 5.9 7.5 9.5 7.5 9.5z" fill="currentColor" fill-opacity=".24"/><rect x="9" y="10.5" width="6" height="5" rx="1.2"/><path d="M10.2 10.5V9a1.8 1.8 0 0 1 3.6 0v1.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6" fill="currentColor" fill-opacity=".32"/><circle cx="18" cy="5.5" r="2.6" fill="currentColor" fill-opacity=".32"/><circle cx="18" cy="18.5" r="2.6" fill="currentColor" fill-opacity=".32"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="currentColor" fill-opacity=".28"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.3c2 .7 3.5 2.6 3.5 5.2"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="18" rx="1.5" fill="currentColor" fill-opacity=".24"/><path d="M15 9h3.5A1.5 1.5 0 0 1 20 10.5V21M2.5 21h19M7.5 7h4M7.5 11h4M7.5 15h4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z" fill="currentColor" fill-opacity=".24"/><path d="M8.5 11h7M8.5 14h4.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<header>
   <div class="wrap nav">
     <a href="#" class="logo"><img src="assets/marsha-logo.png" alt="Marsha Health Logo"></a>
     <nav class="menu">
+      <span class="pill"></span>
       <a href="#features">Features</a>
       <a href="#who-we-support">Who We Support</a>
       <a href="#signup">Sign Up</a>
     </nav>
-    <a href="#signup" class="btn btn-primary">Get Started</a>
+    <a href="#signup" class="btn btn-dark mag">Get Started <svg class="i"><use href="#i-arrow"/></svg></a>
     <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <!-- HERO -->
 <section class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div>
   <div class="wrap">
-    <div class="rv">
-      <span class="eyebrow">MARSHA</span>
-      <h1>Your Health, Your Records, <em>Your Control</em></h1>
-      <p class="sub">Seamlessly Store &amp; Access Your Medical Records Anytime, Anywhere</p>
-      <p class="lead">Managing your health shouldn't be complicated. MARSHA puts you in control, allowing you to securely store, access, and share your medical records, no matter where you receive care. With AI-powered insights and automated follow-ups, MARSHA helps you stay on top of your health, effortlessly.</p>
-      <div class="ctas">
-        <a href="#signup" class="btn btn-primary">Join Waitlist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#features" class="btn btn-ghost">Learn More</a>
+    <div>
+      <span class="eyebrow rv"><b><svg class="i"><use href="#i-spark"/></svg></b>MARSHA</span>
+      <h1><span class="w"><span>Your</span></span> <span class="w"><span>Health,</span></span> <span class="w"><span>Your</span></span> <span class="w"><span>Records,</span></span> <span class="w"><span class="grad-text">Your Control</span></span></h1>
+      <p class="sub rv d2">Seamlessly Store &amp; Access Your Medical Records Anytime, Anywhere</p>
+      <p class="lead rv d2">Managing your health shouldn't be complicated. MARSHA puts you in control, allowing you to securely store, access, and share your medical records, no matter where you receive care. With AI-powered insights and automated follow-ups, MARSHA helps you stay on top of your health, effortlessly.</p>
+      <div class="ctas rv d3">
+        <a href="#signup" class="btn btn-grad mag">Join Waitlist <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a href="#features" class="btn btn-line mag">Learn More</a>
+      </div>
+      <div class="trust rv d3">
+        <span><i><svg class="i"><use href="#i-shield"/></svg></i>HIPAA-compliant encryption</span>
+        <span><i><svg class="i"><use href="#i-spark"/></svg></i>AI-powered insights</span>
+        <span><i><svg class="i"><use href="#i-chat"/></svg></i>WhatsApp &amp; mobile-friendly</span>
       </div>
     </div>
-    <div class="hero-art rv">
-      <div class="orbit"></div>
-      <div class="disc"></div>
-      <img class="marsha" src="assets/marsha-assistant.png" alt="Marsha AI Assistant">
-      <div class="chip c1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg></i>Lab results</div>
-      <div class="chip c2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></i>Doctor's notes</div>
-      <div class="chip c3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i>Follow-up reminder</div>
+
+    <div class="stage rv d2" id="stage">
+      <div class="stage-in">
+        <div class="scanline"></div>
+        <div class="ring r1"></div><div class="ring r2"></div>
+        <img class="marsha" data-depth="10" src="assets/marsha-assistant.png" alt="Marsha AI Assistant">
+      </div>
+      <div class="fc f1" data-depth="28"><span class="ico sm g1"><svg class="i"><use href="#i-flask"/></svg></span><div><b>Lab results</b><small>Stored securely</small></div><span class="tick on"><svg class="i"><use href="#i-check"/></svg></span></div>
+      <div class="fc f2" data-depth="40"><div class="row"><span class="ico sm g2"><svg class="i"><use href="#i-spark"/></svg></span><b>AI insights</b></div><div class="bars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:65%"></i><i style="height:100%"></i><i style="height:80%"></i></div></div>
+      <div class="fc f3" data-depth="20"><span class="ico sm g5"><svg class="i"><use href="#i-bell"/></svg></span><div><b>Follow-up reminder</b><small>Post-appointment</small></div><span class="tg on"></span></div>
     </div>
   </div>
 </section>
 
-<!-- WHY -->
+<!-- FEATURES -->
 <section class="why" id="features">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><span class="eyebrow">Features</span><h2>Why MARSHA?</h2></div>
+    <div class="head">
+      <div>
+        <span class="eyebrow rv"><b><svg class="i"><use href="#i-spark"/></svg></b>Features</span>
+        <h2 class="rv d1">Why <span class="grad-text">MARSHA?</span></h2>
+      </div>
+      <div class="icons rv d2">
+        <span class="ico g1"><svg class="i"><use href="#i-folder"/></svg></span>
+        <span class="ico g6"><svg class="i"><use href="#i-spark"/></svg></span>
+        <span class="ico g2"><svg class="i"><use href="#i-share"/></svg></span>
+        <span class="ico g3"><svg class="i"><use href="#i-shield"/></svg></span>
+      </div>
     </div>
+
     <div class="bento">
       <article class="tile t1 rv">
-        <div class="wrapgrid">
-          <div>
-            <div class="num">01</div>
+        <div class="split">
+          <div class="t1-copy">
+            <span class="ico g1"><svg class="i"><use href="#i-folder"/></svg></span>
             <h3>All Your Medical Records in One Place</h3>
             <p>No more hunting for paperwork. Store lab results, prescriptions, doctor's notes, and imaging files securely in a single app.</p>
           </div>
-          <div class="files">
-            <div class="file"><i style="background:#00B3B3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg></i>Lab results<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span></div>
-            <div class="file"><i style="background:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></svg></i>Prescriptions<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span></div>
-            <div class="file"><i style="background:#0B1F2A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></i>Doctor's notes<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span></div>
-            <div class="file"><i style="background:#008A8A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></i>Imaging files<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span></div>
+          <div class="vault">
+            <div class="rec"><span class="ico g1"><svg class="i"><use href="#i-flask"/></svg></span><b>Lab results</b><span class="sk"></span><span class="sk s2"></span><span class="tick"><svg class="i"><use href="#i-check"/></svg></span></div>
+            <div class="rec"><span class="ico g2"><svg class="i"><use href="#i-bottle"/></svg></span><b>Prescriptions</b><span class="sk"></span><span class="sk s2"></span><span class="tick"><svg class="i"><use href="#i-check"/></svg></span></div>
+            <div class="rec"><span class="ico g3"><svg class="i"><use href="#i-notes"/></svg></span><b>Doctor's notes</b><span class="sk"></span><span class="sk s2"></span><span class="tick"><svg class="i"><use href="#i-check"/></svg></span></div>
+            <div class="rec"><span class="ico g4"><svg class="i"><use href="#i-scan"/></svg></span><b>Imaging files</b><span class="sk"></span><span class="sk s2"></span><span class="tick"><svg class="i"><use href="#i-check"/></svg></span></div>
           </div>
         </div>
       </article>
 
-      <article class="tile t2 rv">
-        <div class="num">02</div>
+      <article class="tile t2 rv d1">
         <h3>AI-Powered Health Insights &amp; Smart Reminders</h3>
         <p>Get appointment recaps, personalized insights, and post-appointment follow-up reminders to stay proactive about your care.</p>
-        <div class="viz ai-list"><span>Appointment recaps</span><span>Personalized insights</span><span>Follow-up reminders</span></div>
+        <div class="viz ai">
+          <div class="ai-head"><span class="av"><img src="assets/marsha-assistant.png" alt=""></span><div><b>Marsha</b><small>AI Assistant <span class="typing"><i></i><i></i><i></i></span></small></div><span class="live"><i></i>AI</span></div>
+          <div class="note"><span class="ico sm g1"><svg class="i"><use href="#i-cal"/></svg></span><div class="nb"><b>Appointment recaps</b><span class="sk"></span><span class="sk s2"></span></div></div>
+          <div class="note"><span class="ico sm g6"><svg class="i"><use href="#i-spark"/></svg></span><div class="nb"><b>Personalized insights</b><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:75%"></i><i style="height:90%"></i></div></div></div>
+          <div class="note"><span class="ico sm g5"><svg class="i"><use href="#i-bell"/></svg></span><div class="nb"><b>Follow-up reminders</b><span class="sk s2"></span></div><span class="tg" id="remToggle" role="switch" aria-label="Follow-up reminders"></span></div>
+        </div>
       </article>
 
       <article class="tile t3 rv">
-        <div class="num">03</div>
         <h3>Instant Access When You Need It</h3>
         <p>Securely share records with doctors, specialists, and caregivers, so you get the right care, faster.</p>
-        <div class="viz share">
-          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><path d="M12 15v2a4 4 0 0 0 8 0v-3"/><circle cx="20" cy="12" r="2"/></svg></i>Doctors</div>
-          <div class="me"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg></i>You</div>
-          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></i>Specialists</div>
-          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></i>Caregivers</div>
+        <div class="viz flow">
+          <div class="src"><span class="ico sm g1"><svg class="i"><use href="#i-share"/></svg></span><img src="assets/marsha-logo.png" alt="MARSHA"></div>
+          <svg class="lines" viewBox="0 0 300 46" preserveAspectRatio="none">
+            <path id="l1" d="M150 0 C150 26 50 20 50 46"/><path id="l2" d="M150 0 L150 46"/><path id="l3" d="M150 0 C150 26 250 20 250 46"/>
+            <circle r="3.5"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
+            <circle r="3.5"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
+            <circle r="3.5"><animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
+          </svg>
+          <div class="dst">
+            <div><span class="ico sm g2"><svg class="i"><use href="#i-steth"/></svg></span>Doctors<span class="tick"><svg class="i"><use href="#i-check"/></svg></span></div>
+            <div><span class="ico sm g6"><svg class="i"><use href="#i-heartbeat"/></svg></span>Specialists<span class="tick"><svg class="i"><use href="#i-check"/></svg></span></div>
+            <div><span class="ico sm g5"><svg class="i"><use href="#i-care"/></svg></span>Caregivers<span class="tick"><svg class="i"><use href="#i-check"/></svg></span></div>
+          </div>
         </div>
       </article>
 
-      <article class="tile t4 rv">
-        <div class="num">04</div>
+      <article class="tile t4 rv d1">
         <h3>Safe &amp; Private, Always</h3>
         <p>Built with HIPAA-compliant encryption, MARSHA ensures your data stays secure and under your control.</p>
-        <div class="viz lock">
-          <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8.5a2 2 0 0 1 4 0V10"/></svg></div>
-          <div class="badge"><small>Built with</small>HIPAA-compliant encryption</div>
-        </div>
-      </article>
-
-      <article class="tile t5 rv">
-        <div class="num">05</div>
-        <h3>WhatsApp &amp; Mobile-Friendly Convenience</h3>
-        <p>Easily retrieve records, get reminders, and even chat with healthcare professionals, all from your phone.</p>
-        <div class="viz chat">
-          <span class="out">Retrieve records</span>
-          <span class="in">Get reminders</span>
-          <span class="out">Chat with healthcare professionals</span>
+        <div class="viz">
+          <div class="shield-viz">
+            <span class="pr"></span><span class="pr"></span><span class="pr"></span>
+            <span class="orbit"><span></span></span>
+            <span class="ico g1"><svg class="i"><use href="#i-shield"/></svg></span>
+            <span class="key"><span class="tick"><svg class="i"><use href="#i-check"/></svg></span>HIPAA-compliant encryption</span>
+          </div>
         </div>
       </article>
     </div>
@@ -330,27 +556,29 @@ footer{background:#fff;padding:70px 0 34px;border-top:1px solid var(--line)}
 
 <!-- WHO -->
 <section class="who" id="who-we-support">
-  <div class="wrap">
-    <span class="eyebrow rv">Who We Support</span>
-    <h2 class="rv">Who Does MARSHA Support?</h2>
-    <div class="who-grid">
-      <div class="tabs rv">
-        <button class="tab active" data-t="p1"><span class="n">01</span><span class="t">Patients &amp; Families</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button class="tab" data-t="p2"><span class="n">02</span><span class="t">Healthcare Providers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button class="tab" data-t="p3"><span class="n">03</span><span class="t">Insurers &amp; Healthcare Networks</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-      <div class="rv">
-        <div class="panel active" id="p1">
-          <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><img src="assets/patients-families.jpg" alt="Patients and families" onerror="this.remove()"></div>
-          <div class="body"><h3>Patients &amp; Families</h3><p>Take charge of your health history and never lose track of important medical details.</p></div>
+  <div class="who-card">
+    <div class="wrap">
+      <span class="eyebrow rv"><b><svg class="i"><use href="#i-users"/></svg></b>Who We Support</span>
+      <h2 class="rv d1">Who Does <span class="grad-text">MARSHA</span> Support?</h2>
+      <div class="who-grid">
+        <div class="tabs rv">
+          <button class="tab active" data-t="p1"><span class="n"><svg class="i"><use href="#i-users"/></svg></span><span><span class="t">Patients &amp; Families</span><span class="d">Take charge of your health history.</span></span><svg class="i arr"><use href="#i-arrow"/></svg><span class="bar"></span></button>
+          <button class="tab" data-t="p2"><span class="n"><svg class="i"><use href="#i-steth"/></svg></span><span><span class="t">Healthcare Providers</span><span class="d">Access complete patient histories.</span></span><svg class="i arr"><use href="#i-arrow"/></svg><span class="bar"></span></button>
+          <button class="tab" data-t="p3"><span class="n"><svg class="i"><use href="#i-building"/></svg></span><span><span class="t">Insurers &amp; Healthcare Networks</span><span class="d">Real-time, verified medical data access.</span></span><svg class="i arr"><use href="#i-arrow"/></svg><span class="bar"></span></button>
         </div>
-        <div class="panel" id="p2">
-          <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><path d="M12 15v2a4 4 0 0 0 8 0v-3"/><circle cx="20" cy="12" r="2"/></svg><img src="assets/healthcare-providers.jpg" alt="Healthcare providers" onerror="this.remove()"></div>
-          <div class="body"><h3>Healthcare Providers</h3><p>Access complete patient histories to provide better, more informed care.</p></div>
-        </div>
-        <div class="panel" id="p3">
-          <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h3"/></svg><img src="assets/insurers-networks.jpg" alt="Insurers and healthcare networks" onerror="this.remove()"></div>
-          <div class="body"><h3>Insurers &amp; Healthcare Networks</h3><p>Reduce inefficiencies, streamline claims processing, and support better patient outcomes with real-time, verified medical data access.</p></div>
+        <div class="panels rv d1">
+          <div class="panel active" id="p1">
+            <div class="pic"><span class="glass"><svg class="i"><use href="#i-users"/></svg></span><img src="assets/patients-families.jpg" alt="Patients and families" onerror="this.remove()"></div>
+            <div class="body"><span class="ico g1"><svg class="i"><use href="#i-users"/></svg></span><div><h3>Patients &amp; Families</h3><p>Take charge of your health history and never lose track of important medical details.</p></div></div>
+          </div>
+          <div class="panel" id="p2">
+            <div class="pic"><span class="glass"><svg class="i"><use href="#i-steth"/></svg></span><img src="assets/healthcare-providers.jpg" alt="Healthcare providers" onerror="this.remove()"></div>
+            <div class="body"><span class="ico g2"><svg class="i"><use href="#i-steth"/></svg></span><div><h3>Healthcare Providers</h3><p>Access complete patient histories to provide better, more informed care.</p></div></div>
+          </div>
+          <div class="panel" id="p3">
+            <div class="pic"><span class="glass"><svg class="i"><use href="#i-building"/></svg></span><img src="assets/insurers-networks.jpg" alt="Insurers and healthcare networks" onerror="this.remove()"></div>
+            <div class="body"><span class="ico g6"><svg class="i"><use href="#i-building"/></svg></span><div><h3>Insurers &amp; Healthcare Networks</h3><p>Reduce inefficiencies, streamline claims processing, and support better patient outcomes with real-time, verified medical data access.</p></div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -361,50 +589,152 @@ footer{background:#fff;padding:70px 0 34px;border-top:1px solid var(--line)}
 <section class="signup" id="signup">
   <div class="wrap">
     <div class="cta rv">
-      <div>
-        <span class="eyebrow">Sign Up</span>
+      <div class="txt">
+        <span class="eyebrow"><b><svg class="i"><use href="#i-spark"/></svg></b>Sign Up</span>
         <h2>Take Control of Your Health Today</h2>
         <p>Be among the first to experience MARSHA! Join our waitlist and get early access to a smarter, more connected way to manage your healthcare.</p>
+        <form class="inline" id="wl">
+          <input type="email" placeholder="Enter your email" required aria-label="Email address">
+          <button class="btn btn-dark" type="submit"><span>Sign Up Now</span> <svg class="i"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="privacy"><svg class="i"><use href="#i-lock"/></svg>We respect your privacy. Your information will never be shared.</div>
       </div>
-      <form class="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='You are on the list!'">
-        <label for="em">Email address</label>
-        <input id="em" type="email" placeholder="you@email.com" required>
-        <button class="btn btn-primary" type="submit">Sign Up Now</button>
-        <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>We respect your privacy. Your information will never be shared.</small>
-      </form>
+      <div class="art"><div class="disc"></div><img src="assets/marsha-assistant.png" alt="Marsha AI Assistant"></div>
     </div>
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div class="brand"><img src="assets/marsha-logo.png" alt="Marsha Health Logo"><p>Your Health, Your Records, Your Control.</p></div>
+    <div class="f-top">
+      <div class="f-brand">
+        <a href="#" class="chip"><img src="assets/marsha-logo.png" alt="Marsha Health Logo"></a>
+        <h3>Your Health, Your Records, <span class="grad-text">Your Control</span></h3>
+      </div>
+      <div class="btns">
+        <a href="#signup" class="btn btn-grad mag">Join Waitlist <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a href="#features" class="btn btn-line mag">Learn More</a>
+      </div>
+    </div>
+
+    <div class="f-mid">
+      <div class="f-about">
+        <p>MARSHA puts you in control, allowing you to securely store, access, and share your medical records, no matter where you receive care.</p>
+        <div class="badges">
+          <span><span class="ico sm g1"><svg class="i"><use href="#i-shield"/></svg></span>HIPAA-compliant encryption</span>
+          <span><span class="ico sm g6"><svg class="i"><use href="#i-spark"/></svg></span>AI-powered health insights</span>
+          <span><span class="ico sm g2"><svg class="i"><use href="#i-chat"/></svg></span>WhatsApp &amp; mobile-friendly</span>
+        </div>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#features">Features</a></li><li><a href="#who-we-support">Who We Support</a></li><li><a href="#signup">Sign Up</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">HIPAA Compliance</a></li></ul></div>
-      <div><h4>Connect</h4>
+      <div>
+        <h4>Connect</h4>
         <div class="social">
           <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3zm-1.2 18h1.9L7.4 3.9H5.4z"/></svg></a>
           <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
           <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
         </div>
+        <div class="f-news"><b>Take Control of Your Health Today</b><a href="#signup">Sign Up Now <svg class="i"><use href="#i-arrow"/></svg></a></div>
       </div>
     </div>
-    <div class="copy">&copy; 2026 MARSHA Health. All rights reserved.</div>
+
+    <div class="wordmark" aria-hidden="true">MARSHA</div>
+
+    <div class="f-bot">
+      <span>&copy; 2026 MARSHA Health. All rights reserved.</span>
+      <div class="legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">HIPAA Compliance</a></div>
+      <a href="#" class="totop" aria-label="Back to top"><svg class="i"><use href="#i-up"/></svg></a>
+    </div>
   </div>
 </footer>
 
 <script>
-const h=document.querySelector('header');
-addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>20),{passive:true});
-document.querySelector('.burger').onclick=()=>h.classList.toggle('open');
-document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>h.classList.remove('open'));
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===t.dataset.t));
+const fine=matchMedia('(pointer:fine)').matches, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+requestAnimationFrame(()=>document.body.classList.add('loaded'));
+
+/* header: scrolled state, hide on scroll down, progress bar */
+const h=$('header'), prog=$('.progress'); let lastY=0;
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  h.classList.toggle('scrolled',y>20);
+  h.classList.toggle('hide',y>lastY&&y>400&&!h.classList.contains('open'));
+  lastY=y;
+  prog.style.transform='scaleX('+(y/(document.documentElement.scrollHeight-innerHeight))+')';
+},{passive:true});
+$('.burger').onclick=()=>h.classList.toggle('open');
+
+/* nav pill follows active section */
+const menu=$('.menu'), pill=$('.pill', menu), links=$$('.menu a');
+function movePill(a){if(!a){pill.style.opacity=0;links.forEach(l=>l.classList.remove('on'));return}
+  pill.style.opacity=1;pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';
+  links.forEach(l=>l.classList.toggle('on',l===a));}
+links.forEach(a=>a.addEventListener('click',()=>h.classList.remove('open')));
+const secs=links.map(a=>$(a.getAttribute('href')));
+addEventListener('scroll',()=>{let cur=null;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<innerHeight*.4&&r.bottom>innerHeight*.4)cur=links[i]});movePill(cur)},{passive:true});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+if(fine&&!reduce){
+  /* cursor glow */
+  const glow=$('.cursor-glow');
+  addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+
+  /* magnetic buttons */
+  $$('.mag').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    b.addEventListener('mouseleave',()=>b.style.transform='');
+  });
+
+  /* tile 3D tilt + spotlight */
+  $$('.tile').forEach(t=>{
+    t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%');
+      t.style.transform=`rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*6}deg) translateY(-4px)`});
+    t.addEventListener('mouseleave',()=>t.style.transform='');
+  });
+
+  /* hero parallax */
+  const stage=$('#stage'), hero=$('.hero');
+  hero.addEventListener('mousemove',e=>{
+    const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+    stage.style.transform=`perspective(1200px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+    $$('[data-depth]',stage).forEach(el=>{const d=+el.dataset.depth;const base=el.classList.contains('marsha')?'translateX(-50%) ':'';el.style.transform=base+`translate(${x*d}px,${y*d}px)`});
+  });
+  hero.addEventListener('mouseleave',()=>{stage.style.transform='';$$('[data-depth]',stage).forEach(el=>el.style.transform='')});
+
+  /* footer wordmark light follows cursor */
+  const wm=$('.wordmark');
+  wm.addEventListener('mousemove',e=>{const r=wm.getBoundingClientRect();wm.style.setProperty('--wx',((e.clientX-r.left)/r.width*100)+'%')});
+}
+
+/* reminder toggle: auto-switches on when visible, clickable */
+const rt=$('#remToggle');
+rt.onclick=()=>rt.classList.toggle('on');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>rt.classList.add('on'),1400);o.disconnect()}}),{threshold:.6}).observe(rt);
+
+/* tabs with auto-rotate */
+const tabs=$$('.tab'), tabWrap=$('.tabs'); let ti=0, timer;
+function show(i){ti=i;tabs.forEach((x,k)=>{x.classList.toggle('active',k===i);const b=$('.bar',x);b.style.animation='none';b.offsetWidth;b.style.animation=''});
+  $$('.panel').forEach(p=>p.classList.toggle('active',p.id===tabs[i].dataset.t));}
+function auto(){clearInterval(timer);timer=setInterval(()=>{if(!tabWrap.classList.contains('paused'))show((ti+1)%tabs.length)},6000)}
+tabs.forEach((t,i)=>t.onclick=()=>{show(i);auto()});
+[tabWrap,$('.panels')].forEach(el=>{el.addEventListener('mouseenter',()=>tabWrap.classList.add('paused'));el.addEventListener('mouseleave',()=>tabWrap.classList.remove('paused'))});
+auto();
+
+/* waitlist form: success state + confetti */
+$('#wl').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.currentTarget;$('button span',f).textContent='You are on the list!';f.classList.add('done');
+  const r=f.getBoundingClientRect(),cols=['#00B3B3','#3B82F6','#5EE0E0','#fff','#FFA884'];
+  for(let i=0;i<40;i++){const c=document.createElement('i');c.className='confetti';
+    c.style.cssText=`position:fixed;left:${r.right-90}px;top:${r.top+r.height/2}px;background:${cols[i%5]};--dx:${(Math.random()-.5)*360}px;--dy:${-Math.random()*260-40}px`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),1300)}
 });
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
