@@ -80,9 +80,10 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
 header{position:fixed;inset:0 0 auto;z-index:60;padding:14px 0;transition:.35s}
 header.scrolled{background:rgba(255,255,255,.86);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line);padding:6px 0}
 header.hide{transform:translateY(-110%)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo img{height:60px;width:auto;transition:.35s}
-header.scrolled .logo img{height:50px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:96px}
+.logo img{height:92px;width:auto;transition:.35s;filter:drop-shadow(0 8px 16px rgba(11,31,42,.18))}
+header.scrolled .logo img{height:68px}
+header.scrolled .nav{height:76px}
 .menu{position:relative;display:flex;gap:4px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid var(--line);padding:6px;border-radius:999px;box-shadow:0 10px 30px -20px rgba(11,31,42,.4)}
 .menu a{position:relative;z-index:1;font-size:15px;font-weight:500;padding:9px 18px;border-radius:999px;color:var(--ink);transition:color .25s}
 .menu a.on{color:#fff}
@@ -92,7 +93,7 @@ header.scrolled .logo img{height:50px}
 .burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;transition:.3s}
 
 /* hero */
-.hero{position:relative;padding:150px 0 110px;background:var(--paper);overflow:hidden}
+.hero{position:relative;padding:170px 0 110px;background:var(--paper);overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,31,42,.13) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 70%)}
 .orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
 .orb.o1{width:520px;height:520px;background:rgba(0,179,179,.24);right:-120px;top:-120px}
@@ -248,37 +249,29 @@ header.scrolled .logo img{height:50px}
 .who .wrap{position:relative;z-index:2}
 .who .eyebrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:var(--mint)}
 .who h2{color:#fff;font-size:clamp(38px,4.8vw,64px);margin:18px 0 60px;max-width:720px;font-weight:700}
-.who-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.tabs{display:flex;flex-direction:column;gap:14px}
-.tab{all:unset;position:relative;overflow:hidden;cursor:pointer;display:grid;grid-template-columns:auto 1fr 24px;align-items:center;gap:20px;padding:22px 24px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);transition:.35s}
-.tab .n{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:var(--mint);background:rgba(94,224,224,.08);border:1px solid rgba(94,224,224,.25);transition:.35s}
-.tab .n svg{width:26px;height:26px}
-.tab .t{font-family:Sora,sans-serif;font-size:21px;font-weight:600;color:#fff;display:block}
-.tab .d{display:block;font-size:14.5px;color:#8FB3BD;max-height:0;overflow:hidden;transition:.4s;margin-top:0}
-.tab .arr{width:22px;height:22px;color:var(--teal-d);opacity:0;transform:translateX(-8px);transition:.3s}
-.tab .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:0 50%}
-.tab:hover{background:rgba(255,255,255,.06);transform:translateX(6px)}
-.tab.active{background:#fff;border-color:#fff;transform:none}
-.tab.active .t{color:var(--ink)}
-.tab.active .d{max-height:80px;margin-top:4px;color:var(--muted)}
-.tab.active .n{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 12px 24px -10px rgba(0,138,138,.7)}
-.tab.active .arr{opacity:1;transform:none}
-.tab.active .bar{animation:fill 6s linear forwards}
-.tabs.paused .tab.active .bar{animation-play-state:paused}
-@keyframes fill{to{transform:scaleX(1)}}
-.panels{position:relative;perspective:1200px}
-.panel{display:none;border-radius:32px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-.panel.active{display:block;animation:flipin .7s cubic-bezier(.2,.8,.2,1)}
-@keyframes flipin{from{opacity:0;transform:rotateY(-12deg) translateX(30px) scale(.96)}}
+.who-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1400px}
+.wbox{position:relative;border-radius:30px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;transition:transform .25s ease-out,border-color .4s,box-shadow .4s;--mx:50%;--my:50%}
+.wbox::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(360px circle at var(--mx) var(--my),rgba(94,224,224,.16),transparent 45%);opacity:0;transition:opacity .4s}
+.wbox:hover::before{opacity:1}
+.wbox:hover{border-color:rgba(94,224,224,.45);box-shadow:0 40px 80px -40px rgba(0,179,179,.45)}
+.wbox.rv.in{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .25s ease-out,border-color .4s,box-shadow .4s}
 .pic{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 70% 30%,rgba(94,224,224,.45),transparent 55%),linear-gradient(145deg,#0E3A46,#008A8A 120%);display:grid;place-items:center;overflow:hidden}
+.wbox:nth-child(2) .pic{background:radial-gradient(circle at 30% 30%,rgba(143,184,255,.45),transparent 55%),linear-gradient(145deg,#10304A,#2563EB 130%)}
+.wbox:nth-child(3) .pic{background:radial-gradient(circle at 70% 70%,rgba(169,155,255,.45),transparent 55%),linear-gradient(145deg,#1B2450,#6D5BF0 130%)}
 .pic::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:40px 40px;animation:gridmove 10s linear infinite}
-.pic .glass{position:relative;width:130px;height:130px;border-radius:38px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);display:grid;place-items:center;color:#fff;animation:float 6s ease-in-out infinite}
-.pic .glass svg{width:60px;height:60px}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:transform 6s ease}
-.panel.active .pic img{transform:scale(1.08)}
-.panel .body{display:flex;gap:18px;align-items:flex-start;padding:28px 32px 32px}
-.panel h3{color:#fff;font-size:25px;margin-bottom:8px}
-.panel p{font-size:17px;color:#C7D7DD}
+.pic::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(18,48,61,.9));z-index:3}
+.pic .glass{position:relative;width:110px;height:110px;border-radius:32px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);display:grid;place-items:center;color:#fff;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.wbox:hover .pic .glass{transform:scale(1.12) rotate(-6deg)}
+.pic .glass svg{width:52px;height:52px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.wbox:hover .pic img{transform:scale(1.08)}
+.wbox .body{position:relative;z-index:4;padding:0 30px 34px;margin-top:-30px;flex:1}
+.wbox .body .ico{margin-bottom:20px;border:4px solid var(--ink-2);box-sizing:content-box}
+.wbox:hover .body .ico{transform:translateY(-6px) rotate(-6deg)}
+.wbox h3{color:#fff;font-size:23px;margin-bottom:10px}
+.wbox p{font-size:16.5px;color:#C7D7DD}
+.wbox .body::after{content:"";position:absolute;left:30px;bottom:0;height:3px;width:0;background:var(--grad);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.wbox:hover .body::after{width:calc(100% - 60px)}
 
 /* signup */
 .signup{padding:130px 0}
@@ -310,9 +303,9 @@ footer{position:relative;background:var(--ink);color:#9FB6BE;padding:90px 0 0;ov
 footer::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;left:-300px;top:-300px;background:radial-gradient(circle,rgba(0,179,179,.18),transparent 62%);animation:drift 16s ease-in-out infinite alternate}
 .f-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:30px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
 .f-brand{display:flex;align-items:center;gap:22px}
-.f-brand .chip{background:#fff;border-radius:22px;padding:8px 14px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.f-brand .chip{background:#fff;border-radius:28px;padding:12px 20px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .f-brand .chip:hover{transform:rotate(-4deg) scale(1.05)}
-.f-brand .chip img{height:62px;width:auto}
+.f-brand .chip img{height:110px;width:auto}
 .f-brand h3{color:#fff;font-size:clamp(22px,2.4vw,32px);max-width:420px}
 .f-top .btns{display:flex;gap:12px}
 .f-top .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
@@ -337,7 +330,6 @@ footer::before{content:"";position:absolute;width:700px;height:700px;border-radi
 .f-news b{display:block;color:#fff;font-family:Sora,sans-serif;font-size:15px;margin-bottom:6px}
 .f-news a{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-weight:600;font-size:14px}
 .f-news a svg{width:16px;height:16px;transition:.3s}.f-news a:hover svg{transform:translateX(4px)}
-.wordmark{position:relative;font-family:Sora,sans-serif;font-weight:800;font-size:clamp(90px,19vw,290px);line-height:.8;letter-spacing:-.04em;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(94,224,224,.28);background:radial-gradient(260px circle at var(--wx,50%) 50%,rgba(94,224,224,.55),rgba(94,224,224,.08) 60%,transparent);-webkit-background-clip:text;background-clip:text;user-select:none;margin-bottom:-2vw;cursor:default}
 .f-bot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0 30px;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
 .f-bot .legal{display:flex;gap:20px;flex-wrap:wrap}
 .f-bot .legal a:hover{color:#fff}
@@ -362,7 +354,7 @@ footer::before{content:"";position:absolute;width:700px;height:700px;border-radi
 @media(max-width:1024px){
   .bento{grid-template-columns:repeat(2,1fr)}
   .t1{grid-column:span 2}.t2{grid-column:span 1;grid-row:span 2}.t3,.t4{grid-column:span 1}
-  .who-grid{grid-template-columns:1fr}
+  .who-boxes{grid-template-columns:1fr 1fr}.wbox:last-child{grid-column:span 2}
   .cta{grid-template-columns:1fr}.cta .txt{padding:56px 48px 20px}.cta .art{height:340px}
   .f-top{flex-direction:column;align-items:flex-start}
 }
@@ -388,14 +380,15 @@ footer::before{content:"";position:absolute;width:700px;height:700px;border-radi
   .tile{padding:26px;border-radius:24px}
   .fc{padding:9px 12px 9px 9px;gap:9px}.fc .ico.sm{width:34px;height:34px}.fc b{font-size:13px}
   .fc.f1{left:-2%;top:5%}.fc.f2{right:-2%;width:170px}.fc.f3{left:-2%}
-  .tab{padding:16px;gap:14px}.tab .n{width:48px;height:48px;border-radius:15px}.tab .t{font-size:18px}
+  .who-boxes{grid-template-columns:1fr}.wbox:last-child{grid-column:auto}
+  .wbox .body{padding:0 24px 28px}
   .cta{border-radius:28px}.cta .txt{padding:40px 24px 10px}
   .inline{flex-direction:column;border-radius:22px}.inline input{padding:14px 16px}.inline .btn{justify-content:center}
   .f-mid{grid-template-columns:1fr 1fr}.f-about{grid-column:span 2}
   .f-brand{flex-direction:column;align-items:flex-start}
   .f-top .btns{flex-direction:column;width:100%}.f-top .btns .btn{justify-content:center}
   .f-bot{flex-direction:column;align-items:flex-start}
-  .logo img{height:48px}
+  .logo img{height:66px}.nav{height:80px}header.scrolled .logo img{height:56px}
   .dst div{font-size:12px}
 }
 </style>
@@ -560,26 +553,19 @@ footer::before{content:"";position:absolute;width:700px;height:700px;border-radi
     <div class="wrap">
       <span class="eyebrow rv"><b><svg class="i"><use href="#i-users"/></svg></b>Who We Support</span>
       <h2 class="rv d1">Who Does <span class="grad-text">MARSHA</span> Support?</h2>
-      <div class="who-grid">
-        <div class="tabs rv">
-          <button class="tab active" data-t="p1"><span class="n"><svg class="i"><use href="#i-users"/></svg></span><span><span class="t">Patients &amp; Families</span><span class="d">Take charge of your health history.</span></span><svg class="i arr"><use href="#i-arrow"/></svg><span class="bar"></span></button>
-          <button class="tab" data-t="p2"><span class="n"><svg class="i"><use href="#i-steth"/></svg></span><span><span class="t">Healthcare Providers</span><span class="d">Access complete patient histories.</span></span><svg class="i arr"><use href="#i-arrow"/></svg><span class="bar"></span></button>
-          <button class="tab" data-t="p3"><span class="n"><svg class="i"><use href="#i-building"/></svg></span><span><span class="t">Insurers &amp; Healthcare Networks</span><span class="d">Real-time, verified medical data access.</span></span><svg class="i arr"><use href="#i-arrow"/></svg><span class="bar"></span></button>
-        </div>
-        <div class="panels rv d1">
-          <div class="panel active" id="p1">
-            <div class="pic"><span class="glass"><svg class="i"><use href="#i-users"/></svg></span><img src="assets/patients-families.jpg" alt="Patients and families" onerror="this.remove()"></div>
-            <div class="body"><span class="ico g1"><svg class="i"><use href="#i-users"/></svg></span><div><h3>Patients &amp; Families</h3><p>Take charge of your health history and never lose track of important medical details.</p></div></div>
-          </div>
-          <div class="panel" id="p2">
-            <div class="pic"><span class="glass"><svg class="i"><use href="#i-steth"/></svg></span><img src="assets/healthcare-providers.jpg" alt="Healthcare providers" onerror="this.remove()"></div>
-            <div class="body"><span class="ico g2"><svg class="i"><use href="#i-steth"/></svg></span><div><h3>Healthcare Providers</h3><p>Access complete patient histories to provide better, more informed care.</p></div></div>
-          </div>
-          <div class="panel" id="p3">
-            <div class="pic"><span class="glass"><svg class="i"><use href="#i-building"/></svg></span><img src="assets/insurers-networks.jpg" alt="Insurers and healthcare networks" onerror="this.remove()"></div>
-            <div class="body"><span class="ico g6"><svg class="i"><use href="#i-building"/></svg></span><div><h3>Insurers &amp; Healthcare Networks</h3><p>Reduce inefficiencies, streamline claims processing, and support better patient outcomes with real-time, verified medical data access.</p></div></div>
-          </div>
-        </div>
+      <div class="who-boxes">
+        <article class="wbox rv">
+          <div class="pic"><span class="glass"><svg class="i"><use href="#i-users"/></svg></span><img src="assets/patients-families.jpg" alt="Patients and families" onerror="this.remove()"></div>
+          <div class="body"><span class="ico g1"><svg class="i"><use href="#i-users"/></svg></span><h3>Patients &amp; Families</h3><p>Take charge of your health history and never lose track of important medical details.</p></div>
+        </article>
+        <article class="wbox rv d1">
+          <div class="pic"><span class="glass"><svg class="i"><use href="#i-steth"/></svg></span><img src="assets/healthcare-providers.jpg" alt="Healthcare providers" onerror="this.remove()"></div>
+          <div class="body"><span class="ico g2"><svg class="i"><use href="#i-steth"/></svg></span><h3>Healthcare Providers</h3><p>Access complete patient histories to provide better, more informed care.</p></div>
+        </article>
+        <article class="wbox rv d2">
+          <div class="pic"><span class="glass"><svg class="i"><use href="#i-building"/></svg></span><img src="assets/insurers-networks.jpg" alt="Insurers and healthcare networks" onerror="this.remove()"></div>
+          <div class="body"><span class="ico g6"><svg class="i"><use href="#i-building"/></svg></span><h3>Insurers &amp; Healthcare Networks</h3><p>Reduce inefficiencies, streamline claims processing, and support better patient outcomes with real-time, verified medical data access.</p></div>
+        </article>
       </div>
     </div>
   </div>
@@ -641,7 +627,6 @@ footer::before{content:"";position:absolute;width:700px;height:700px;border-radi
       </div>
     </div>
 
-    <div class="wordmark" aria-hidden="true">MARSHA</div>
 
     <div class="f-bot">
       <span>&copy; 2026 MARSHA Health. All rights reserved.</span>
@@ -692,7 +677,7 @@ if(fine&&!reduce){
   });
 
   /* tile 3D tilt + spotlight */
-  $$('.tile').forEach(t=>{
+  $$('.tile,.wbox').forEach(t=>{
     t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%');
       t.style.transform=`rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*6}deg) translateY(-4px)`});
@@ -707,25 +692,12 @@ if(fine&&!reduce){
     $$('[data-depth]',stage).forEach(el=>{const d=+el.dataset.depth;const base=el.classList.contains('marsha')?'translateX(-50%) ':'';el.style.transform=base+`translate(${x*d}px,${y*d}px)`});
   });
   hero.addEventListener('mouseleave',()=>{stage.style.transform='';$$('[data-depth]',stage).forEach(el=>el.style.transform='')});
-
-  /* footer wordmark light follows cursor */
-  const wm=$('.wordmark');
-  wm.addEventListener('mousemove',e=>{const r=wm.getBoundingClientRect();wm.style.setProperty('--wx',((e.clientX-r.left)/r.width*100)+'%')});
 }
 
 /* reminder toggle: auto-switches on when visible, clickable */
 const rt=$('#remToggle');
 rt.onclick=()=>rt.classList.toggle('on');
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>rt.classList.add('on'),1400);o.disconnect()}}),{threshold:.6}).observe(rt);
-
-/* tabs with auto-rotate */
-const tabs=$$('.tab'), tabWrap=$('.tabs'); let ti=0, timer;
-function show(i){ti=i;tabs.forEach((x,k)=>{x.classList.toggle('active',k===i);const b=$('.bar',x);b.style.animation='none';b.offsetWidth;b.style.animation=''});
-  $$('.panel').forEach(p=>p.classList.toggle('active',p.id===tabs[i].dataset.t));}
-function auto(){clearInterval(timer);timer=setInterval(()=>{if(!tabWrap.classList.contains('paused'))show((ti+1)%tabs.length)},6000)}
-tabs.forEach((t,i)=>t.onclick=()=>{show(i);auto()});
-[tabWrap,$('.panels')].forEach(el=>{el.addEventListener('mouseenter',()=>tabWrap.classList.add('paused'));el.addEventListener('mouseleave',()=>tabWrap.classList.remove('paused'))});
-auto();
 
 /* waitlist form: success state + confetti */
 $('#wl').addEventListener('submit',e=>{
